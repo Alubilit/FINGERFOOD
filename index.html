@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ea580c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="سفارش‌ها">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>ثبت سفارش فینگرفود</title>
+<style>
+:root{--b:#ea580c;--b2:#c2410c;--bl:#fff7ed;--bg:#faf7f4;--card:#fff;--tx:#1f2937;--mu:#6b7280;--ok:#16a34a;--okl:#dcfce7;--wt:#b45309;--wtl:#fef3c7;--bd:#eee5dc;--rd:#dc2626}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--tx);font-family:Vazirmatn,Tahoma,"Noto Sans Arabic","Segoe UI",system-ui,sans-serif;font-size:15px;line-height:1.6;-webkit-text-size-adjust:100%}
+button,input,textarea,select{font:inherit;color:inherit}
+input,textarea,select{font-size:16px}
+#app{max-width:640px;margin:0 auto;min-height:100%;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+header.top{position:sticky;top:0;z-index:10;background:var(--b);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;justify-content:space-between}
+header.top h1{margin:0;font-size:18px}
+main{padding:14px 14px 0}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--bd);z-index:20;padding-bottom:env(safe-area-inset-bottom)}
+nav .in{max-width:640px;margin:0 auto;display:flex}
+nav button{flex:1;border:0;background:none;padding:8px 2px 6px;color:var(--mu);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:0}
+nav button i{font-style:normal;font-size:21px;line-height:1.3}
+nav button.on{color:var(--b)}
+nav button.plus i{background:var(--b);color:#fff;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;margin-top:-18px;box-shadow:0 4px 10px rgba(234,88,12,.4)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:10px}
+.row{display:flex;align-items:center;gap:10px}
+.sp{justify-content:space-between}
+.grow{flex:1;min-width:0}
+.mu{color:var(--mu);font-size:13px}
+.btn{border:0;border-radius:12px;padding:10px 16px;background:var(--b);color:#fff;font-weight:700;cursor:pointer}
+.btn.sec{background:var(--bl);color:var(--b2)}
+.btn.gr{background:var(--ok)}
+.btn.rd{background:#fee2e2;color:var(--rd)}
+.btn.sm{padding:6px 12px;font-size:13px;border-radius:10px}
+.btn.blk{width:100%}
+.btn:disabled{opacity:.5}
+input[type=text],input[type=search],input[type=tel],textarea,select{width:100%;border:1px solid var(--bd);background:#fff;border-radius:12px;padding:10px 12px;outline:none}
+input:focus,textarea:focus{border-color:var(--b)}
+label.f{display:block;margin:10px 0 4px;font-size:13px;color:var(--mu)}
+.chips{display:flex;gap:6px;margin:8px 0 12px;flex-wrap:wrap}
+.chip{border:1px solid var(--bd);background:#fff;border-radius:20px;padding:4px 14px;font-size:13px;cursor:pointer}
+.chip.on{background:var(--b);color:#fff;border-color:var(--b)}
+.bd{display:inline-block;border-radius:8px;padding:0 8px;font-size:12px;font-weight:700}
+.bd.ok{background:var(--okl);color:var(--ok)}
+.bd.wt{background:var(--wtl);color:var(--wt)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.kpi{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:12px}
+.kpi b{display:block;font-size:19px;color:var(--b2);margin-top:2px}
+.kpi.w{grid-column:1/-1;background:linear-gradient(135deg,var(--b),var(--b2));color:#fff;border:0}
+.kpi.w b{color:#fff;font-size:24px}
+.chart{display:flex;direction:rtl;align-items:flex-end;gap:3px;height:130px;margin-top:6px}
+.chart .c{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}
+.chart .bar{width:100%;background:var(--b);border-radius:4px 4px 0 0;min-height:0}
+.chart .v{font-size:9px;color:var(--mu);white-space:nowrap}
+.labels{display:flex;direction:rtl;gap:3px;margin-top:3px}
+.labels span{flex:1;text-align:center;font-size:10px;color:var(--mu);min-width:0;overflow:visible;white-space:nowrap}
+.hb{margin:8px 0}
+.hb .t{display:flex;justify-content:space-between;font-size:13px}
+.hb .tr{height:8px;background:var(--bl);border-radius:6px;overflow:hidden;margin-top:3px}
+.hb .tr i{display:block;height:100%;background:var(--b);border-radius:6px}
+h3.s{margin:16px 0 8px;font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pc{background:#fff;border:1px solid var(--bd);border-radius:14px;overflow:hidden;position:relative}
+.pc.off{opacity:.5}
+.pc img,.pc .ph0{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:var(--bl)}
+.ph0{display:flex;align-items:center;justify-content:center;font-size:34px}
+.pc .pi{padding:8px 10px}
+.pc .pn{font-weight:700;font-size:14px;line-height:1.4;min-height:40px}
+.pc .pp{color:var(--b2);font-size:13px}
+.step{display:flex;align-items:center;justify-content:space-between;background:var(--bl);border-radius:12px;padding:2px;margin-top:6px}
+.step button{width:34px;height:34px;border:0;border-radius:10px;background:var(--b);color:#fff;font-size:20px;line-height:1}
+.step button.m{background:#fff;color:var(--b2)}
+.step b{min-width:28px;text-align:center}
+.fab{position:fixed;bottom:calc(76px + env(safe-area-inset-bottom));left:max(16px,calc(50% - 304px));z-index:15;border-radius:28px;padding:12px 20px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:50}
+.pn{background:#fff;width:100%;max-width:640px;max-height:94dvh;border-radius:20px 20px 0 0;display:flex;flex-direction:column;overflow:hidden}
+.pn.full{height:96dvh}
+.ph{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--bd);font-weight:700}
+.ph button{border:0;background:var(--bl);width:32px;height:32px;border-radius:50%;font-size:16px}
+.pb{overflow:auto;padding:14px 16px;flex:1;-webkit-overflow-scrolling:touch}
+.pf{padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--bd);display:flex;gap:8px;flex-wrap:wrap}
+.pf .btn{flex:1;white-space:nowrap}
+.prev{width:100%;border-radius:10px;border:1px solid var(--bd);display:block;background:#fff;min-height:120px}
+.cartrow{border-bottom:1px dashed var(--bd);padding:8px 0}
+.cartrow input.pr{width:110px;padding:6px 8px;border-radius:10px;text-align:left}
+.tot{position:sticky;bottom:0;background:var(--bl);border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-weight:700}
+.imgbox{width:120px;height:120px;border-radius:14px;background:var(--bl);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:40px}
+.imgbox img{width:100%;height:100%;object-fit:cover}
+#toast{position:fixed;bottom:calc(90px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:8px 16px;border-radius:20px;font-size:13px;z-index:99;opacity:0;pointer-events:none;transition:.25s;max-width:90%;text-align:center}
+#toast.on{opacity:1}
+.empty{text-align:center;color:var(--mu);padding:40px 10px}
+.empty i{font-style:normal;font-size:44px;display:block}
+.sw{display:flex;align-items:center;gap:8px}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top"><h1 id="ttl">داشبورد</h1><span id="hact"></span></header>
+  <main id="view"></main>
+</div>
+<nav><div class="in" id="nav"></div></nav>
+<div id="sheet"></div>
+<div id="toast"></div>
+
+<script>
+'use strict';
+/* ================= ابزارها ================= */
+const $ = (s, r = document) => r.querySelector(s);
+const FD = '۰۱۲۳۴۵۶۷۸۹';
+const fa = n => Number(n || 0).toLocaleString('fa-IR');
+const faD = s => String(s).replace(/\d/g, d => FD[d]);
+const num = s => {
+  s = String(s == null ? '' : s)
+    .replace(/[۰-۹]/g, d => FD.indexOf(d))
+    .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+    .replace(/[^\d.]/g, '');
+  return parseFloat(s) || 0;
+};
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const dFa = iso => new Date(iso).toLocaleDateString('fa-IR', { year: 'numeric', month: 'long', day: 'numeric' });
+const tFa = iso => new Date(iso).toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' });
+const sod = t => new Date(t).setHours(0, 0, 0, 0);
+const FONT = 'Vazirmatn, Tahoma, "Noto Sans Arabic", "Segoe UI", system-ui, sans-serif';
+let toastT;
+function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2200); }
+
+/* ================= ذخیره‌سازی (IndexedDB + fallback) ================= */
+const kv = {
+  db: null, ls: false,
+  async open() {
+    try {
+      await new Promise((ok, no) => {
+        const r = indexedDB.open('ff-orders', 1);
+        r.onupgradeneeded = () => r.result.createObjectStore('kv');
+        r.onsuccess = () => { this.db = r.result; ok(); };
+        r.onerror = () => no(r.error);
+      });
+    } catch (e) { this.ls = true; }
+  },
+  get(k) {
+    if (this.ls) return Promise.resolve(JSON.parse(localStorage.getItem('ff_' + k) || 'null'));
+    return new Promise((ok, no) => { const q = this.db.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); });
+  },
+  set(k, v) {
+    if (this.ls) { localStorage.setItem('ff_' + k, JSON.stringify(v)); return Promise.resolve(); }
+    return new Promise((ok, no) => { const t = this.db.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = ok; t.onerror = () => no(t.error); });
+  }
+};
+let state, saveT;
+const defaults = () => ({ v: 1, products: [], orders: [], settings: { shopName: 'فینگرفود من', phone: '', card: '', cardOwner: '', footer: 'از خرید شما سپاسگزاریم 🌿', logo: '', nextNo: 1001, lastBackup: null } });
+function save() { clearTimeout(saveT); saveT = setTimeout(flush, 120); }
+function flush() { clearTimeout(saveT); return kv.set('state', state).catch(() => toast('⚠️ ذخیره‌سازی ناموفق بود')); }
+document.addEventListener('visibilitychange', () => { if (document.hidden && state) flush(); });
+
+/* ================= محاسبات ================= */
+const calc = o => {
+  const sub = o.items.reduce((s, i) => s + i.price * i.qty, 0);
+  return { sub, total: Math.max(0, sub - (o.discount || 0) + (o.delivery || 0)) };
+};
+const orderDate = o => o.status === 'final' ? (o.finalizedAt || o.createdAt) : o.createdAt;
+const prodById = id => state.products.find(p => p.id === id);
+
+/* ================= تصویر ================= */
+function fileToData(file, size, type = 'image/jpeg') {
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const s = Math.min(img.width, img.height), c = document.createElement('canvas');
+      c.width = c.height = Math.min(size, s);
+      const x = c.getContext('2d');
+      if (type === 'image/jpeg') { x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); }
+      x.drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      res(c.toDataURL(type, .82));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(); };
+    img.src = url;
+  });
+}
+const loadImg = src => new Promise(r => { if (!src) return r(null); const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
+
+/* ================= رندر فاکتور (Canvas) ================= */
+function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function T(c, t, x, y, o = {}) { c.font = `${o.w || ''} ${o.size || 20}px ${FONT}`.trim(); c.fillStyle = o.color || '#1f2937'; c.textAlign = o.align || 'right'; c.textBaseline = 'middle'; c.fillText(t, x, y); }
+function wrap(c, t, maxW, max = 99) {
+  const words = String(t).split(/\s+/), out = []; let cur = '';
+  for (const w of words) { const test = cur ? cur + ' ' + w : w; if (c.measureText(test).width > maxW && cur) { out.push(cur); cur = w; } else cur = test; }
+  if (cur) out.push(cur);
+  if (out.length > max) { out.length = max; out[max - 1] = out[max - 1].replace(/.{0,2}$/, '…'); }
+  return out;
+}
+async function drawInvoice(o) {
+  const s = state.settings, W = 800, S = 2, RH = 76;
+  const { sub, total } = calc(o);
+  const fin = o.status === 'final';
+  const m = document.createElement('canvas').getContext('2d');
+  m.direction = 'rtl'; m.font = `20px ${FONT}`;
+  const note = (o.note || '').trim();
+  const noteLines = note ? wrap(m, note, W - 100) : [];
+  const showPay = !!s.card && !fin;
+  const tRows = 1 + (o.discount > 0 ? 1 : 0) + (o.delivery > 0 ? 1 : 0);
+  const metaTop = 172, metaH = 124, tTop = metaTop + metaH + 22, rowsTop = tTop + 48, rowsEnd = rowsTop + o.items.length * RH;
+  const totTop = rowsEnd + 16, totH = tRows * 40 + 10 + 64;
+  let y = totTop + totH;
+  const noteTop = y + 16, noteH = note ? 24 + noteLines.length * 30 + 16 : 0; if (note) y = noteTop + noteH;
+  const payTop = y + 16, payH = showPay ? 112 : 0; if (showPay) y = payTop + payH;
+  const H = y + 90;
+
+  const cv = document.createElement('canvas'); cv.width = W * S; cv.height = H * S;
+  const c = cv.getContext('2d'); c.scale(S, S); c.direction = 'rtl';
+  c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
+
+  // هدر
+  const g = c.createLinearGradient(0, 0, W, 150); g.addColorStop(0, '#c2410c'); g.addColorStop(1, '#f97316');
+  c.fillStyle = g; c.fillRect(0, 0, W, 150);
+  T(c, s.shopName || 'فروشگاه', W - 36, 58, { size: 36, w: 'bold', color: '#fff' });
+  if (s.phone) T(c, '📞 ' + faD(s.phone), W - 36, 104, { size: 21, color: '#ffedd5' });
+  const logo = await loadImg(s.logo);
+  if (logo) { c.save(); rr(c, 36, 22, 72, 72, 16); c.clip(); c.drawImage(logo, 36, 22, 72, 72); c.restore(); }
+  rr(c, 36, 104, 150, 32, 16); c.fillStyle = fin ? '#16a34a' : 'rgba(255,255,255,.25)'; c.fill();
+  T(c, fin ? '✓ پرداخت شده' : 'در انتظار پرداخت', 111, 120, { size: 16, w: 'bold', color: '#fff', align: 'center' });
+
+  // اطلاعات
+  rr(c, 28, metaTop, W - 56, metaH, 16); c.fillStyle = '#fff7ed'; c.fill(); c.strokeStyle = '#fed7aa'; c.lineWidth = 1.5; c.stroke();
+  T(c, fin ? 'فاکتور فروش' : 'پیش‌فاکتور', W - 52, metaTop + 32, { size: 28, w: 'bold', color: '#c2410c' });
+  T(c, 'مشتری: ' + (o.customer || '—'), W - 52, metaTop + 70, { size: 21, w: 'bold' });
+  if (o.phone) T(c, 'تلفن: ' + faD(o.phone), W - 52, metaTop + 102, { size: 19, color: '#6b7280' });
+  T(c, 'شماره: ' + faD(o.no), 52, metaTop + 32, { size: 21, w: 'bold', align: 'left' });
+  T(c, dFa(o.createdAt), 52, metaTop + 70, { size: 19, align: 'left' });
+  T(c, tFa(o.createdAt), 52, metaTop + 102, { size: 17, color: '#6b7280', align: 'left' });
+
+  // جدول
+  rr(c, 28, tTop, W - 56, 44, 12); c.fillStyle = '#ea580c'; c.fill();
+  const hy = tTop + 22;
+  T(c, 'محصول', 752, hy, { size: 18, w: 'bold', color: '#fff' });
+  T(c, 'تعداد', 395, hy, { size: 18, w: 'bold', color: '#fff', align: 'center' });
+  T(c, 'قیمت واحد', 285, hy, { size: 18, w: 'bold', color: '#fff', align: 'center' });
+  T(c, 'مبلغ (تومان)', 125, hy, { size: 18, w: 'bold', color: '#fff', align: 'center' });
+  const imgs = await Promise.all(o.items.map(i => loadImg((prodById(i.pid) || {}).img)));
+  o.items.forEach((it, k) => {
+    const ry = rowsTop + k * RH;
+    if (k % 2 === 0) { c.fillStyle = '#fffaf5'; c.fillRect(28, ry, W - 56, RH); }
+    c.strokeStyle = '#f3e8dc'; c.lineWidth = 1; c.beginPath(); c.moveTo(28, ry + RH); c.lineTo(W - 28, ry + RH); c.stroke();
+    const ix = 692, iy = ry + 10, is = 56;
+    c.save(); rr(c, ix, iy, is, is, 10); c.clip();
+    if (imgs[k]) c.drawImage(imgs[k], ix, iy, is, is); else { c.fillStyle = '#ffedd5'; c.fillRect(ix, iy, is, is); T(c, '🍽', ix + is / 2, iy + is / 2, { size: 26, align: 'center' }); }
+    c.restore();
+    c.font = `bold 20px ${FONT}`;
+    const ls = wrap(c, it.name || 'آیتم', 250, 2), lh = 26, y0 = ry + RH / 2 - (ls.length - 1) * lh / 2;
+    ls.forEach((l, j) => T(c, l, 680, y0 + j * lh, { size: 20, w: 'bold' }));
+    T(c, fa(it.qty), 395, ry + RH / 2, { size: 21, align: 'center' });
+    T(c, fa(it.price), 285, ry + RH / 2, { size: 19, color: '#4b5563', align: 'center' });
+    T(c, fa(it.price * it.qty), 125, ry + RH / 2, { size: 21, w: 'bold', align: 'center' });
+  });
+
+  // جمع‌ها
+  let ty = totTop + 20;
+  const line = (lab, val, col) => { T(c, lab, W - 52, ty, { size: 20, color: '#4b5563' }); T(c, val, 52, ty, { size: 20, w: 'bold', color: col || '#1f2937', align: 'left' }); ty += 40; };
+  line('جمع اقلام', fa(sub) + ' تومان');
+  if (o.discount > 0) line('تخفیف', '- ' + fa(o.discount) + ' تومان', '#16a34a');
+  if (o.delivery > 0) line('هزینه ارسال', fa(o.delivery) + ' تومان');
+  const gy = totTop + tRows * 40 + 10;
+  rr(c, 28, gy, W - 56, 56, 14); c.fillStyle = '#ea580c'; c.fill();
+  T(c, 'مبلغ قابل پرداخت', W - 52, gy + 29, { size: 22, w: 'bold', color: '#fff' });
+  T(c, fa(total) + ' تومان', 52, gy + 29, { size: 28, w: 'bold', color: '#fff', align: 'left' });
+
+  // توضیحات
+  if (note) {
+    rr(c, 28, noteTop, W - 56, noteH, 14); c.fillStyle = '#f9fafb'; c.fill(); c.strokeStyle = '#e5e7eb'; c.stroke();
+    T(c, 'توضیحات', W - 48, noteTop + 24, { size: 17, w: 'bold', color: '#6b7280' });
+    c.font = `20px ${FONT}`;
+    noteLines.forEach((l, j) => T(c, l, W - 48, noteTop + 56 + j * 30, { size: 20 }));
+  }
+  // پرداخت
+  if (showPay) {
+    rr(c, 28, payTop, W - 56, payH, 14); c.fillStyle = '#fff7ed'; c.fill(); c.setLineDash([8, 6]); c.strokeStyle = '#fb923c'; c.lineWidth = 1.5; c.stroke(); c.setLineDash([]);
+    T(c, 'پرداخت به شماره کارت', W - 48, payTop + 30, { size: 18, color: '#6b7280' });
+    const cd = String(s.card).replace(/\D/g, '').replace(/(.{4})/g, '$1 ').trim();
+    c.direction = 'ltr'; T(c, faD(cd), W / 2, payTop + 66, { size: 32, w: 'bold', color: '#c2410c', align: 'center' }); c.direction = 'rtl';
+    if (s.cardOwner) T(c, 'به نام ' + s.cardOwner, W - 48, payTop + 96, { size: 18 });
+  }
+  // فوتر
+  c.strokeStyle = '#f3e8dc'; c.beginPath(); c.moveTo(60, H - 74); c.lineTo(W - 60, H - 74); c.stroke();
+  if (s.footer) T(c, s.footer, W / 2, H - 42, { size: 19, color: '#6b7280', align: 'center' });
+  return cv;
+}
+const toBlob = cv => new Promise(r => cv.toBlob(r, 'image/png'));
+async function shareBlob(blob, name, title) {
+  const f = new File([blob], name, { type: blob.type });
+  if (navigator.canShare && navigator.canShare({ files: [f] })) {
+    try { await navigator.share({ files: [f], title }); return true; } catch (e) { if (e.name === 'AbortError') return true; }
+  }
+  return false;
+}
+function download(blob, name) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+
+/* ================= شیت (مودال) ================= */
+let sheetClose = null;
+function openSheet(title, body, foot, full) {
+  closeSheet();
+  const el = document.createElement('div'); el.className = 'ov';
+  el.innerHTML = `<div class="pn ${full ? 'full' : ''}"><div class="ph"><span>${title}</span><button data-x>✕</button></div><div class="pb">${body}</div>${foot ? `<div class="pf">${foot}</div>` : ''}</div>`;
+  el.addEventListener('mousedown', e => { if (e.target === el) closeSheet(); });
+  el.querySelector('[data-x]').onclick = () => closeSheet();
+  $('#sheet').appendChild(el);
+  return el;
+}
+function closeSheet() { $('#sheet').innerHTML = ''; if (sheetClose) { const f = sheetClose; sheetClose = null; f(); } }
+
+/* ================= ناوبری ================= */
+const ui = { tab: 'dash', range: '30', q: '', filter: 'all', pq: '' };
+const TABS = [['dash', '📊', 'داشبورد'], ['orders', '🧾', 'فاکتورها'], ['new', '＋', 'سفارش جدید'], ['products', '🍱', 'محصولات'], ['settings', '⚙️', 'تنظیمات']];
+function render() {
+  $('#nav').innerHTML = TABS.map(([k, i, l]) => `<button data-tab="${k}" class="${ui.tab === k ? 'on' : ''} ${k === 'new' ? 'plus' : ''}"><i>${i}</i>${l}</button>`).join('');
+  const titles = { dash: 'داشبورد', orders: 'فاکتورها', products: 'محصولات', settings: 'تنظیمات' };
+  $('#ttl').textContent = titles[ui.tab] || '';
+  $('#hact').innerHTML = '';
+  const v = $('#view');
+  if (ui.tab === 'dash') v.innerHTML = renderDash();
+  else if (ui.tab === 'orders') { v.innerHTML = renderOrders(); }
+  else if (ui.tab === 'products') v.innerHTML = renderProducts();
+  else if (ui.tab === 'settings') { v.innerHTML = renderSettings(); }
+}
+$('#nav').addEventListener('click', e => {
+  const b = e.target.closest('[data-tab]'); if (!b) return;
+  if (b.dataset.tab === 'new') return openEditor();
+  ui.tab = b.dataset.tab; render(); window.scrollTo(0, 0);
+});
+
+/* ================= داشبورد ================= */
+function renderDash() {
+  const now = Date.now(), r = ui.range;
+  const from = r === 'all' ? 0 : sod(now) - (Number(r) - 1) * 864e5;
+  const inR = o => new Date(orderDate(o)).getTime() >= from;
+  const fin = state.orders.filter(o => o.status === 'final' && inR(o));
+  const pend = state.orders.filter(o => o.status !== 'final' && new Date(o.createdAt).getTime() >= from);
+  const sum = a => a.reduce((s, o) => s + calc(o).total, 0);
+  const rev = sum(fin), pv = sum(pend);
+  const chips = [['7', '۷ روز'], ['30', '۳۰ روز'], ['90', '۹۰ روز'], ['all', 'همه']].map(([k, l]) => `<span class="chip ${r === k ? 'on' : ''}" data-range="${k}">${l}</span>`).join('');
+  if (!state.orders.length) return `<div class="chips">${chips}</div><div class="empty"><i>📊</i>هنوز سفارشی ثبت نشده.<br>با دکمهٔ ＋ اولین سفارش را ثبت کنید.</div>`;
+
+  // نمودار
+  let buckets = [];
+  if (r === '7' || r === '30') {
+    const n = Number(r), map = new Map();
+    for (let i = n - 1; i >= 0; i--) { const d = sod(now) - i * 864e5; map.set(d, 0); }
+    fin.forEach(o => { const d = sod(orderDate(o)); if (map.has(d)) map.set(d, map.get(d) + calc(o).total); });
+    buckets = [...map].map(([d, v]) => ({ l: new Date(d).toLocaleDateString('fa-IR', { month: 'numeric', day: 'numeric' }), v }));
+  } else {
+    const map = new Map();
+    fin.forEach(o => {
+      const d = new Date(orderDate(o)), k = d.toLocaleDateString('fa-IR', { year: 'numeric', month: 'numeric' });
+      const e = map.get(k) || { t: d.getTime(), l: d.toLocaleDateString('fa-IR', { month: 'long' }), v: 0 }; e.v += calc(o).total; e.t = Math.min(e.t, d.getTime()); map.set(k, e);
+    });
+    buckets = [...map.values()].sort((a, b) => a.t - b.t);
+  }
+  const mx = Math.max(1, ...buckets.map(b => b.v)), step = Math.ceil(buckets.length / 6);
+  const showV = buckets.length <= 8;
+  const chart = buckets.length ? `<div class="chart">${buckets.map(b => `<div class="c">${showV && b.v ? `<span class="v">${fa(Math.round(b.v / 1000))}k</span>` : ''}<div class="bar" style="height:${b.v ? Math.max(2, b.v / mx * 100 * .82) : 0}%"></div></div>`).join('')}</div>
+    <div class="labels">${buckets.map((b, i) => `<span>${i % step === 0 || showV ? b.l : ''}</span>`).join('')}</div>` : '<div class="mu">داده‌ای نیست</div>';
+
+  // محصولات و مشتریان
+  const pm = new Map(), cm = new Map();
+  fin.forEach(o => {
+    o.items.forEach(i => { const k = i.pid || i.name, e = pm.get(k) || { n: i.name, q: 0, v: 0 }; e.q += i.qty; e.v += i.qty * i.price; pm.set(k, e); });
+    const ck = (o.customer || 'نامشخص') + '|' + (o.phone || ''), e = cm.get(ck) || { n: o.customer || 'نامشخص', c: 0, v: 0 }; e.c++; e.v += calc(o).total; cm.set(ck, e);
+  });
+  const tp = [...pm.values()].sort((a, b) => b.v - a.v).slice(0, 6), tc = [...cm.values()].sort((a, b) => b.v - a.v).slice(0, 5);
+  const bars = (arr, lab) => { const m = Math.max(1, ...arr.map(x => x.v)); return arr.length ? arr.map(x => `<div class="hb"><div class="t"><span>${esc(x.n)}</span><span class="mu">${lab(x)}</span></div><div class="tr"><i style="width:${x.v / m * 100}%"></i></div></div>`).join('') : '<div class="mu">داده‌ای نیست</div>'; };
+
+  return `<div class="chips">${chips}</div>
+  <div class="kpis">
+    <div class="kpi w"><span>فروش نهایی‌شده</span><b>${fa(rev)} تومان</b></div>
+    <div class="kpi"><span class="mu">فاکتور نهایی</span><b>${fa(fin.length)}</b></div>
+    <div class="kpi"><span class="mu">میانگین هر فاکتور</span><b>${fa(fin.length ? Math.round(rev / fin.length) : 0)}</b></div>
+    <div class="kpi"><span class="mu">در انتظار پرداخت</span><b>${fa(pend.length)}</b></div>
+    <div class="kpi"><span class="mu">مبلغ در انتظار</span><b>${fa(pv)}</b></div>
+  </div>
+  <div class="card"><b>روند فروش</b>${chart}</div>
+  <div class="card"><b>پرفروش‌ترین محصولات</b>${bars(tp, x => fa(x.q) + ' عدد · ' + fa(x.v))}</div>
+  <div class="card"><b>بهترین مشتریان</b>${bars(tc, x => fa(x.c) + ' فاکتور · ' + fa(x.v))}</div>
+  <div class="mu" style="text-align:center;margin:6px 0 14px">آمار فقط بر پایهٔ فاکتورهای «نهایی» محاسبه می‌شود.</div>`;
+}
+
+/* ================= فاکتورها ================= */
+function renderOrders() {
+  const q = ui.q.trim().toLowerCase();
+  let list = state.orders.slice().sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  if (ui.filter !== 'all') list = list.filter(o => (ui.filter === 'final') === (o.status === 'final'));
+  if (q) list = list.filter(o => (o.customer || '').toLowerCase().includes(q) || (o.phone || '').includes(q) || String(o.no).includes(q) || faD(o.no).includes(q));
+  const chip = (k, l) => `<span class="chip ${ui.filter === k ? 'on' : ''}" data-filter="${k}">${l}</span>`;
+  const head = `<input type="search" id="oq" placeholder="جستجو: نام مشتری، تلفن یا شماره فاکتور" value="${esc(ui.q)}"><div class="chips">${chip('all', 'همه')}${chip('pending', 'پیش‌فاکتور')}${chip('final', 'نهایی')}</div>`;
+  if (!list.length) return head + `<div class="empty"><i>🧾</i>${state.orders.length ? 'موردی پیدا نشد' : 'هنوز فاکتوری ثبت نشده'}</div>`;
+  return head + list.map(o => `<div class="card" data-order="${o.id}" style="cursor:pointer"><div class="row sp"><b>${esc(o.customer || 'بدون نام')}</b>${o.status === 'final' ? '<span class="bd ok">نهایی</span>' : '<span class="bd wt">پیش‌فاکتور</span>'}</div>
+  <div class="row sp mu"><span>#${faD(o.no)} · ${dFa(o.createdAt)}</span><span>${fa(o.items.reduce((s, i) => s + i.qty, 0))} قلم</span></div>
+  <div style="margin-top:4px;color:var(--b2);font-weight:700">${fa(calc(o).total)} تومان</div></div>`).join('');
+}
+
+/* ================= محصولات ================= */
+function renderProducts() {
+  const q = ui.pq.trim().toLowerCase();
+  const list = state.products.filter(p => !q || p.name.toLowerCase().includes(q));
+  const head = `<input type="search" id="pq" placeholder="جستجوی محصول" value="${esc(ui.pq)}" style="margin-bottom:12px">`;
+  const fab = `<button class="btn fab" data-act="addprod">＋ محصول جدید</button>`;
+  if (!list.length) return head + `<div class="empty"><i>🍱</i>${state.products.length ? 'موردی پیدا نشد' : 'هنوز محصولی تعریف نشده'}</div>` + fab;
+  return head + `<div class="grid">${list.map(p => `<div class="pc ${p.active === false ? 'off' : ''}" data-prod="${p.id}">${p.img ? `<img src="${p.img}" alt="">` : '<div class="ph0">🍽</div>'}<div class="pi"><div class="pn">${esc(p.name)}</div><div class="pp">${fa(p.price)} تومان${p.active === false ? ' · غیرفعال' : ''}</div></div></div>`).join('')}</div>` + fab;
+}
+function openProduct(id) {
+  const ex = id && prodById(id), d = ex ? { ...ex } : { id: null, name: '', price: 0, img: '', active: true };
+  const body = `<div class="row" style="gap:14px"><div class="imgbox" id="pimg"></div><div class="grow"><button class="btn sec blk" id="pick">📷 انتخاب / تغییر عکس</button><button class="btn rd sm" id="rmimg" style="margin-top:8px">حذف عکس</button><input type="file" id="pfile" accept="image/*" hidden></div></div>
+  <label class="f">نام محصول</label><input type="text" id="pn" value="${esc(d.name)}" placeholder="مثلاً: مینی‌پیتزا مرغ">
+  <label class="f">قیمت (تومان)</label><input type="text" id="pp" inputmode="numeric" value="${d.price || ''}" placeholder="مثلاً ۱۲۰۰۰۰">
+  <label class="sw" style="margin-top:14px"><input type="checkbox" id="pa" ${d.active !== false ? 'checked' : ''}> فعال (در ثبت سفارش نمایش داده شود)</label>`;
+  const el = openSheet(ex ? 'ویرایش محصول' : 'محصول جدید', body, `${ex ? '<button class="btn rd" id="pdel" style="flex:0 0 auto">حذف</button>' : ''}<button class="btn" id="psave">ذخیره</button>`);
+  const showImg = () => { $('#pimg', el).innerHTML = d.img ? `<img src="${d.img}">` : '🍽'; };
+  showImg();
+  $('#pick', el).onclick = () => $('#pfile', el).click();
+  $('#pfile', el).onchange = async e => { const f = e.target.files[0]; if (!f) return; try { d.img = await fileToData(f, 480); showImg(); } catch { toast('خواندن عکس ممکن نشد'); } };
+  $('#rmimg', el).onclick = () => { d.img = ''; showImg(); };
+  $('#psave', el).onclick = () => {
+    d.name = $('#pn', el).value.trim(); d.price = num($('#pp', el).value); d.active = $('#pa', el).checked;
+    if (!d.name) return toast('نام محصول را وارد کنید');
+    if (ex) Object.assign(ex, d); else { d.id = uid(); state.products.unshift(d); }
+    save(); closeSheet(); render(); toast('ذخیره شد ✓');
+  };
+  const del = $('#pdel', el);
+  if (del) del.onclick = () => { if (!confirm('این محصول حذف شود؟ فاکتورهای قبلی تغییری نمی‌کنند.')) return; state.products = state.products.filter(p => p.id !== ex.id); save(); closeSheet(); render(); };
+}
+
+/* ================= ثبت / ویرایش سفارش ================= */
+function openEditor(id) {
+  const ex = id && state.orders.find(o => o.id === id);
+  const d = ex ? JSON.parse(JSON.stringify(ex)) : { id: null, customer: '', phone: '', note: '', items: [], discount: 0, delivery: 0, status: 'pending' };
+  let q = '';
+  const body = `<div class="row"><div class="grow"><label class="f" style="margin-top:0">نام مشتری</label><input type="text" id="ec" value="${esc(d.customer)}"></div><div class="grow"><label class="f" style="margin-top:0">تلفن</label><input type="tel" id="ep" value="${esc(d.phone)}"></div></div>
+  <label class="f">انتخاب محصولات</label><input type="search" id="eq" placeholder="جستجوی محصول">
+  <div class="grid" id="eg" style="margin-top:10px"></div>
+  <h3 class="s">سبد سفارش</h3><div id="ecart"></div>
+  <button class="btn sec sm" id="ecust">＋ آیتم دلخواه (خارج از لیست)</button>
+  <div class="row" style="margin-top:8px"><div class="grow"><label class="f">تخفیف (تومان)</label><input type="text" id="ed" inputmode="numeric" value="${d.discount || ''}"></div><div class="grow"><label class="f">هزینه ارسال</label><input type="text" id="edl" inputmode="numeric" value="${d.delivery || ''}"></div></div>
+  <label class="f">توضیحات (روی فاکتور چاپ می‌شود)</label><textarea id="en" rows="2">${esc(d.note)}</textarea>
+  <div class="tot"><span>مبلغ قابل پرداخت</span><span id="etot"></span></div>`;
+  const el = openSheet(ex ? `ویرایش فاکتور #${faD(ex.no)}` : 'سفارش جدید', body, `<button class="btn" id="esave">ذخیره و ساخت فاکتور 🧾</button>`, true);
+  const qtyOf = pid => (d.items.find(i => i.pid === pid) || {}).qty || 0;
+  const updTot = () => { $('#etot', el).textContent = fa(calc(d).total) + ' تومان'; };
+  function grid() {
+    const l = state.products.filter(p => p.active !== false && (!q || p.name.toLowerCase().includes(q)));
+    $('#eg', el).innerHTML = l.length ? l.map(p => { const n = qtyOf(p.id); return `<div class="pc">${p.img ? `<img src="${p.img}">` : '<div class="ph0">🍽</div>'}<div class="pi"><div class="pn">${esc(p.name)}</div><div class="pp">${fa(p.price)} تومان</div><div class="step"><button data-pl="${p.id}">+</button><b>${n ? fa(n) : '۰'}</b><button class="m" data-mi="${p.id}">−</button></div></div></div>`; }).join('') : `<div class="mu" style="grid-column:1/-1">${state.products.length ? 'موردی پیدا نشد' : 'ابتدا از تب «محصولات» محصول تعریف کنید، یا از «آیتم دلخواه» استفاده کنید.'}</div>`;
+  }
+  function cart() {
+    $('#ecart', el).innerHTML = d.items.length ? d.items.map((it, k) => `<div class="cartrow"><div class="row sp">${it.custom ? `<input type="text" data-nm="${k}" value="${esc(it.name)}" placeholder="نام آیتم" style="flex:1">` : `<b class="grow">${esc(it.name)}</b>`}<button class="btn rd sm" data-rm="${k}">حذف</button></div>
+    <div class="row sp" style="margin-top:6px"><div class="step" style="margin:0;width:120px"><button data-cpl="${k}">+</button><b>${fa(it.qty)}</b><button class="m" data-cmi="${k}">−</button></div><input class="pr" inputmode="numeric" data-pr="${k}" value="${it.price}"><b id="lt${k}">${fa(it.price * it.qty)}</b></div></div>`).join('') : '<div class="mu">هنوز محصولی انتخاب نشده</div>';
+    updTot();
+  }
+  grid(); cart();
+  el.addEventListener('input', e => {
+    const t = e.target;
+    if (t.id === 'eq') { q = t.value.trim().toLowerCase(); grid(); }
+    else if (t.dataset.pr !== undefined) { const it = d.items[t.dataset.pr]; it.price = num(t.value); $('#lt' + t.dataset.pr, el).textContent = fa(it.price * it.qty); updTot(); }
+    else if (t.dataset.nm !== undefined) d.items[t.dataset.nm].name = t.value;
+    else if (t.id === 'ed') { d.discount = num(t.value); updTot(); }
+    else if (t.id === 'edl') { d.delivery = num(t.value); updTot(); }
+  });
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const D = b.dataset;
+    if (D.pl) { const p = prodById(D.pl), it = d.items.find(i => i.pid === D.pl); if (it) it.qty++; else d.items.push({ pid: p.id, name: p.name, price: p.price, qty: 1 }); grid(); cart(); }
+    else if (D.mi) { const it = d.items.find(i => i.pid === D.mi); if (it) { it.qty--; if (it.qty <= 0) d.items.splice(d.items.indexOf(it), 1); } grid(); cart(); }
+    else if (D.cpl !== undefined) { d.items[D.cpl].qty++; grid(); cart(); }
+    else if (D.cmi !== undefined) { const it = d.items[D.cmi]; it.qty--; if (it.qty <= 0) d.items.splice(D.cmi, 1); grid(); cart(); }
+    else if (D.rm !== undefined) { d.items.splice(D.rm, 1); grid(); cart(); }
+    else if (b.id === 'ecust') { d.items.push({ pid: 'c' + uid(), name: '', price: 0, qty: 1, custom: true }); cart(); }
+    else if (b.id === 'esave') {
+      d.customer = $('#ec', el).value.trim(); d.phone = $('#ep', el).value.trim(); d.note = $('#en', el).value.trim();
+      d.discount = num($('#ed', el).value); d.delivery = num($('#edl', el).value);
+      d.items = d.items.filter(i => i.qty > 0);
+      if (!d.items.length) return toast('حداقل یک محصول انتخاب کنید');
+      d.items.forEach(i => { if (!i.name.trim()) i.name = 'آیتم'; });
+      let o;
+      if (ex) { Object.assign(ex, d); o = ex; }
+      else { o = { ...d, id: uid(), no: state.settings.nextNo++, createdAt: new Date().toISOString(), status: 'pending' }; state.orders.unshift(o); }
+      save(); closeSheet(); render(); openOrder(o.id);
+    }
+  });
+}
+
+/* ================= نمایش فاکتور ================= */
+function openOrder(id) {
+  const o = state.orders.find(x => x.id === id); if (!o) return;
+  const fin = o.status === 'final';
+  const foot = `<button class="btn" id="oshare">📤 ارسال تصویر</button><button class="btn sec" id="osave">💾 ذخیره تصویر</button>
+  <button class="btn ${fin ? 'sec' : 'gr'}" id="ofin" style="flex-basis:100%">${fin ? '↩️ بازگشت به پیش‌فاکتور' : '✅ پرداخت شد — نهایی کردن'}</button>
+  <button class="btn sec" id="oedit">✏️ ویرایش</button><button class="btn rd" id="odel" style="flex:0 0 auto">حذف</button>`;
+  const el = openSheet(`فاکتور #${faD(o.no)} ${fin ? '<span class="bd ok">نهایی</span>' : '<span class="bd wt">پیش‌فاکتور</span>'}`, '<div class="mu" style="text-align:center;padding:40px">در حال ساخت تصویر…</div>', foot);
+  let blob = null, url = null; const fname = `invoice-${o.no}.png`;
+  sheetClose = () => { if (url) URL.revokeObjectURL(url); };
+  drawInvoice(o).then(async cv => {
+    blob = await toBlob(cv); url = URL.createObjectURL(blob);
+    $('.pb', el).innerHTML = `<img class="prev" src="${url}" alt="فاکتور">`;
+  }).catch(() => { $('.pb', el).innerHTML = '<div class="empty">ساخت تصویر ناموفق بود</div>'; });
+  $('#oshare', el).onclick = async () => { if (!blob) return; if (!(await shareBlob(blob, fname, `فاکتور ${o.no}`))) { download(blob, fname); toast('اشتراک‌گذاری پشتیبانی نشد؛ تصویر ذخیره شد'); } };
+  $('#osave', el).onclick = () => { if (blob) { download(blob, fname); toast('تصویر ذخیره شد'); } };
+  $('#ofin', el).onclick = () => {
+    if (fin) { o.status = 'pending'; delete o.finalizedAt; } else { o.status = 'final'; o.finalizedAt = new Date().toISOString(); }
+    save(); render(); openOrder(o.id); toast(fin ? 'به پیش‌فاکتور برگشت' : 'فاکتور نهایی شد ✓');
+  };
+  $('#oedit', el).onclick = () => { closeSheet(); openEditor(o.id); };
+  $('#odel', el).onclick = () => { if (!confirm('این فاکتور حذف شود؟')) return; state.orders = state.orders.filter(x => x.id !== o.id); save(); closeSheet(); render(); toast('حذف شد'); };
+}
+
+/* ================= تنظیمات و پشتیبان ================= */
+let deferredInstall = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; if (ui.tab === 'settings') render(); });
+function renderSettings() {
+  const s = state.settings, lb = s.lastBackup ? dFa(s.lastBackup) + ' ' + tFa(s.lastBackup) : 'هرگز';
+  const fld = (k, l, ph, extra = '') => `<label class="f">${l}</label><input type="text" data-set="${k}" value="${esc(s[k])}" placeholder="${ph}" ${extra}>`;
+  return `<div class="card"><b>مشخصات فروشگاه (روی فاکتور)</b>
+  <div class="row" style="margin-top:8px;gap:12px"><div class="imgbox" id="logobox" style="width:72px;height:72px;font-size:28px">${s.logo ? `<img src="${s.logo}">` : '🏪'}</div><div><button class="btn sec sm" data-act="logo">انتخاب لوگو</button> ${s.logo ? '<button class="btn rd sm" data-act="rmlogo">حذف</button>' : ''}<input type="file" id="logofile" accept="image/*" hidden></div></div>
+  ${fld('shopName', 'نام فروشگاه', 'نام فروشگاه')}${fld('phone', 'تلفن تماس', '۰۹۱۲…', 'inputmode="tel"')}${fld('card', 'شماره کارت (روی پیش‌فاکتور)', '۱۶ رقم', 'inputmode="numeric"')}${fld('cardOwner', 'نام صاحب کارت', '')}${fld('footer', 'متن پایین فاکتور', '')}</div>
+  <div class="card"><b>پشتیبان‌گیری</b><div class="mu" style="margin:4px 0 10px">آخرین پشتیبان: ${lb}<br>${fa(state.products.length)} محصول · ${fa(state.orders.length)} فاکتور</div>
+  <div class="row" style="flex-wrap:wrap"><button class="btn" data-act="exp">⬇️ دریافت فایل JSON</button><button class="btn sec" data-act="expshare">📤 ارسال فایل</button><button class="btn sec" data-act="imp">⬆️ بازیابی از JSON</button><input type="file" id="impfile" accept=".json,application/json" hidden></div>
+  <div class="mu" style="margin-top:8px">داده‌ها روی همین دستگاه ذخیره می‌شوند. اگر مرورگر پاک شود یا گوشی عوض کنید، فقط فایل پشتیبان نجاتتان می‌دهد؛ هفته‌ای یک بار پشتیبان بگیرید.</div></div>
+  <div class="card"><b>نصب برنامه</b><div class="mu" style="margin:4px 0 8px">اندروید (کروم): منو ⋮ ← «نصب برنامه» / «Add to Home screen»<br>آیفون (سافاری): دکمهٔ اشتراک‌گذاری ← «Add to Home Screen»</div>${deferredInstall ? '<button class="btn" data-act="install">نصب روی این دستگاه</button>' : ''}</div>
+  <div class="card"><button class="btn rd blk" data-act="wipe">🗑 پاک کردن همهٔ اطلاعات</button></div>`;
+}
+async function exportBackup(share) {
+  const data = JSON.stringify({ app: 'fingerfood-orders', version: 1, exportedAt: new Date().toISOString(), data: state });
+  const blob = new Blob([data], { type: 'application/json' }), name = `backup-${new Date().toISOString().slice(0, 10)}.json`;
+  state.settings.lastBackup = new Date().toISOString(); save();
+  if (share && await shareBlob(blob, name, 'پشتیبان سفارش‌ها')) { render(); return; }
+  download(blob, name); toast('فایل پشتیبان ذخیره شد'); render();
+}
+async function importBackup(file) {
+  try {
+    const j = JSON.parse(await file.text()), dt = j.data || j;
+    if (!Array.isArray(dt.products) || !Array.isArray(dt.orders)) throw 0;
+    if (!confirm(`بازیابی ${dt.products.length} محصول و ${dt.orders.length} فاکتور؟\nاطلاعات فعلی جایگزین می‌شود (یک نسخهٔ امنیتی از اطلاعات فعلی نگه داشته می‌شود).`)) return;
+    await kv.set('state_prev', state);
+    state = Object.assign(defaults(), dt); state.settings = Object.assign(defaults().settings, dt.settings || {});
+    await flush(); render(); toast('بازیابی انجام شد ✓');
+  } catch (e) { toast('فایل پشتیبان معتبر نیست'); }
+}
+
+/* ================= رویدادهای عمومی ================= */
+document.addEventListener('click', async e => {
+  const t = e.target;
+  const r = t.closest('[data-range]'); if (r) { ui.range = r.dataset.range; return render(); }
+  const f = t.closest('[data-filter]'); if (f) { ui.filter = f.dataset.filter; return render(); }
+  const od = t.closest('[data-order]'); if (od && !$('#sheet .ov')) return openOrder(od.dataset.order);
+  const pd = t.closest('[data-prod]'); if (pd && !$('#sheet .ov')) return openProduct(pd.dataset.prod);
+  const a = t.closest('[data-act]'); if (!a || $('#sheet .ov')) return;
+  const act = a.dataset.act;
+  if (act === 'addprod') openProduct();
+  else if (act === 'exp') exportBackup(false);
+  else if (act === 'expshare') exportBackup(true);
+  else if (act === 'imp') $('#impfile').click();
+  else if (act === 'logo') $('#logofile').click();
+  else if (act === 'rmlogo') { state.settings.logo = ''; save(); render(); }
+  else if (act === 'install' && deferredInstall) { deferredInstall.prompt(); deferredInstall = null; render(); }
+  else if (act === 'wipe') {
+    if (!confirm('همهٔ محصولات و فاکتورها پاک شود؟ این کار برگشت‌پذیر نیست.')) return;
+    if (!confirm('مطمئنید؟ پیشنهاد می‌شود اول فایل پشتیبان بگیرید.')) return;
+    await kv.set('state_prev', state); state = defaults(); await flush(); render(); toast('پاک شد');
+  }
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'oq') { ui.q = t.value; const pos = t.selectionStart; $('#view').innerHTML = renderOrders(); const n = $('#oq'); n.focus(); n.setSelectionRange(pos, pos); }
+  else if (t.id === 'pq') { ui.pq = t.value; const pos = t.selectionStart; $('#view').innerHTML = renderProducts(); const n = $('#pq'); n.focus(); n.setSelectionRange(pos, pos); }
+  else if (t.dataset && t.dataset.set) { state.settings[t.dataset.set] = t.dataset.set === 'card' ? t.value.trim() : t.value; save(); }
+});
+document.addEventListener('change', async e => {
+  const t = e.target;
+  if (t.id === 'impfile' && t.files[0]) { await importBackup(t.files[0]); t.value = ''; }
+  else if (t.id === 'logofile' && t.files[0]) { try { state.settings.logo = await fileToData(t.files[0], 240, 'image/png'); save(); render(); } catch { toast('خواندن عکس ممکن نشد'); } t.value = ''; }
+});
+
+/* ================= شروع ================= */
+(async function init() {
+  await kv.open();
+  try { state = await kv.get('state'); } catch (e) { state = null; }
+  const d = defaults();
+  state = state ? Object.assign(d, state, { settings: Object.assign(d.settings, state.settings || {}) }) : d;
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+  render();
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
+</script>
+</body>
+</html>
